@@ -1,239 +1,253 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111918">
-  <meta name="description" content="Puskar Dhungana is a CSIT student and aspiring software developer based in Dharan, Nepal.">
-  <title>Puskar Dhungana — Aspiring Software Developer</title>
-  <link rel="icon" type="image/x-icon" href="images/favicon_io/favicon.ico">
-
-  <script>
-    try {
-      const savedTheme = localStorage.getItem('puskar-theme');
-      // If a saved theme exists use it, otherwise default strictly to 'light'
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        document.documentElement.dataset.theme = savedTheme;
-      } else {
-        document.documentElement.dataset.theme = 'light';
-      }
-    } catch (_) {
-      document.documentElement.dataset.theme = 'light';
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Puskar Dhungana — Computer Science Student &amp; Aspiring Developer</title>
+  <meta name="description" content="Puskar Dhungana is a B.Sc. CSIT student in Nepal exploring software development, Python, cybersecurity and AI. Experiment with interactive type and see how it works.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Puskar Dhungana — Developer Portfolio">
+  <meta property="og:description" content="Computer Science student in Nepal. Explore my work and try my interactive typography experiment.">
+  <meta property="og:image" content="images/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Puskar Dhungana in black dot lettering with a vermilion wave.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Puskar Dhungana — Developer Portfolio">
+  <meta name="twitter:description" content="Computer Science student in Nepal. Explore my work and try Type Lab.">
+  <meta name="twitter:image" content="images/social.png">
+  <meta name="twitter:image:alt" content="The name Puskar Dhungana built from thousands of dots.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Puskar Dhungana",
+      "description": "Computer Science student and aspiring developer in Nepal",
+      "sameAs": ["https://github.com/Spooky00769", "https://www.linkedin.com/in/puskar-dhungana-665a6b255/"]
     }
   </script>
+  <script>
+    let saved;
+    try { saved = localStorage.getItem('puskar-theme'); } catch {}
+    const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = ['dark', 'light'].includes(saved) ? saved : systemDark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('[name="theme-color"]').content = theme === 'dark' ? '#141413' : '#f8f7f2';
+  </script>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/favicon_io/apple-touch-icon.png">
+  <link rel="manifest" href="images/favicon_io/site.webmanifest">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script type="module" src="script.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 66 36">
+      <path fill-rule="evenodd" d="M1 2h15C33 2 33 25 16 25H10V34H1ZM10 10v7h6C21 17 21 10 16 10ZM29 2h12C64 2 64 34 41 34H29ZM38 10v16h3C52 26 52 10 41 10Z"/>
+      <path class="brand-dot" d="M57 26h8v8h-8z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="cursor" viewBox="0 0 24 24"><path d="m4 3 6 17 2.5-7.5L20 10ZM13 13l7 7"/></symbol>
+  </svg>
+  <a class="skip" href="#home">Skip to content</a>
 
-  <header class="site-header" id="top">
-    <nav class="nav-shell" aria-label="Main navigation">
+  <header class="header">
+    <nav class="wrap bar" aria-label="Primary">
       <a class="brand" href="#home" aria-label="Puskar Dhungana, home">
-        <span class="brand-mark" aria-hidden="true">PD</span>
-        <span class="brand-name">puskar<span class="brand-dot">.</span></span>
+        <svg aria-hidden="true"><use href="#logo"/></svg>
       </a>
-
-      <div class="nav-panel" id="navigation-panel">
-        <ul class="nav-links">
-          <li><a href="#home" class="nav-link">Home</a></li>
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#skills" class="nav-link">Skills</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#education" class="nav-link">Education</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-        <div class="nav-mobile-actions">
-          <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
-            <span class="theme-icon" aria-hidden="true"></span>
-          </button>
-        </div>
+      <button class="menu icon-button" aria-expanded="false" aria-label="Open menu" aria-controls="sections" hidden>
+        <span></span><span></span>
+      </button>
+      <div id="sections">
+        <a href="#projects">Work</a>
+        <a href="#about">About</a>
+        <a href="#learning">Learning</a>
+        <a href="#contact">Contact<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
-
-      <div class="nav-actions">
-        <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
-          <span class="theme-icon" aria-hidden="true"></span>
+      <div class="utilities">
+        <button class="theme icon-button" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
+          </svg>
         </button>
-        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navigation-panel">
-          <span class="menu-icon" aria-hidden="true"></span>
+        <button class="lab-launch" aria-haspopup="dialog" data-lab hidden>
+          <svg class="icon" aria-hidden="true"><use href="#tune"/></svg>Type Lab
         </button>
       </div>
     </nav>
   </header>
 
-  <main id="main">
-    <section class="hero section-anchor" id="home" aria-labelledby="hero-title">
-      <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
-      <div class="hero-inner page-width">
-        <div class="hero-copy">
-          <div class="portrait-note"><span class="note-dot" aria-hidden="true"></span> Open to learn &amp; collaborate</div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> Hello, I'm</p>
-          <h1 id="hero-title">Puskar<br><span>Dhungana</span></h1>
-          <p class="hero-role">Computer Science Student <span aria-hidden="true">·</span><br class="mobile-break"> Aspiring Software Developer</p>
-          <p class="hero-intro">I’m learning how thoughtful software gets made, and looking forward to building useful things along the way.</p>
-          <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg> Itahari, Nepal</p>
-          <div class="hero-actions">
-            <a class="button button--primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
-            <a class="button button--text" href="#contact">Let’s talk <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="hero-socials" aria-label="Social links">
-            <a href="https://github.com/Spooky00769" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub <span aria-hidden="true">↗</span></a>
-            <span class="social-divider" aria-hidden="true"></span>
-            <a href="https://www.linkedin.com/in/puskar-dhungana-665a6b255/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn <span aria-hidden="true">↗</span></a>
-          </div>
+  <main>
+    <section id="home" class="hero wrap" tabindex="-1" aria-labelledby="name">
+      <div class="hero-art">
+        <div class="field masthead">
+          <canvas id="signature" aria-hidden="true"></canvas>
+          <h1 id="name">Puskar<br>Dhungana</h1>
         </div>
+        <span class="registration" aria-hidden="true"></span>
+      </div>
+      <div class="intro">
+        <p>Computer Science student<br><span>&amp; aspiring developer<span class="period">.</span></span></p>
+        <div class="actions">
+          <a class="primary" href="#projects">Explore work <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div class="meta mono">
+        <span class="hint" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#cursor"/></svg>
+          <span class="mouse">Move pointer over type</span><span class="touch">Touch the type</span>
+        </span>
+        <span class="place">
+          <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+          Nepal <time id="clock"></time>
+        </span>
+      </div>
+    </section>
 
-        <div class="hero-visual" aria-label="Profile photograph area">
-          <div class="portrait-frame">
-            <div class="portrait-placeholder" id="portrait-placeholder" aria-label="Profile photo placeholder">
-              <span class="portrait-initials" aria-hidden="true">PD</span>
-              <span class="portrait-caption">A photo of me<br><code>assets/profile.jpg</code></span>
+    <section class="section work" id="projects" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 class="heading" id="work-title">Selected work<span class="period">.</span></h2>
+        <div class="projects">
+          <article class="project" data-preview="Aa">
+            <div class="cover field">
+              <span aria-hidden="true">Aa</span>
+              <span class="cover-note mono" hidden>Interactive specimen</span>
             </div>
-            <img class="profile-image" id="profile-image" src="images/IMG_20261114_103939.jpg" alt="Portrait of Puskar Dhungana" hidden>
-          </div>
-          <span class="visual-index" aria-hidden="true">01 / 06</span>
-        </div>
-      </div>
-      <a class="scroll-cue" href="#about"><span class="scroll-cue-line" aria-hidden="true"></span> Scroll to explore</a>
-    </section>
-
-    <section class="section about-section section-anchor" id="about" aria-labelledby="about-title">
-      <div class="page-width">
-        <div class="section-heading reveal">
-          <p class="section-kicker">A little about me <span>01</span></p>
-          <h2 id="about-title">Curious by nature.<br><span>Learning by building.</span></h2>
-        </div>
-        <div class="about-layout">
-          <div class="about-copy reveal">
-            <p class="lead-copy">I’m a B.Sc. CSIT student at Birendra Memorial College in Dharan, studying at Tribhuvan University.</p>
-            <p>Technology keeps me curious: how ideas become software, how data is organized, and how a small detail can make a tool easier to use. I’m building my understanding step by step, staying open to new ideas, and learning through practice.</p>
-            <p>My goal is to grow into a software developer who can help solve real problems and make useful, considered products.</p>
-            <a class="inline-link" href="#journey">More about my journey <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="fact-grid" id="fact-grid" aria-label="A few quick facts"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section skills-section section-anchor" id="skills" aria-labelledby="skills-title">
-      <div class="page-width">
-        <div class="section-heading section-heading--split reveal">
-          <div><p class="section-kicker">What I’m exploring <span>02</span></p><h2 id="skills-title">A work in<br><span>progress.</span></h2></div>
-          <p class="section-aside">I’m early in my journey, so I keep this list honest. These are interests and learning areas, not claims of professional proficiency.</p>
-        </div>
-        <div class="skills-grid" id="skills-grid"></div>
-        <p class="edit-note"><span aria-hidden="true">✳</span> This list is easy to update as I learn. <code>skillsData</code> lives in <code>script.js</code>.</p>
-      </div>
-    </section>
-
-    <section class="section projects-section section-anchor" id="projects" aria-labelledby="projects-title">
-      <div class="page-width">
-        <div class="section-heading section-heading--split reveal">
-          <div><p class="section-kicker">Selected work <span>03</span></p><h2 id="projects-title">Made with<br><span>curiosity.</span></h2></div>
-          <p class="section-aside">I’m making room for the projects ahead. When something is ready to share, this is where you’ll find it.</p>
-        </div>
-        <div class="project-toolbar">
-          <p class="project-count" id="project-count" aria-live="polite"></p>
-          <div class="project-filters" role="group" aria-label="Filter projects by category">
-            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All <span>04</span></button>
-            <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web development</button>
-            <button class="filter-button" type="button" data-filter="python" aria-pressed="false">Python</button>
-            <button class="filter-button" type="button" data-filter="other" aria-pressed="false">Other</button>
-          </div>
-        </div>
-        <div class="projects-grid" id="projects-grid"></div>
-        <div class="projects-empty" id="projects-empty" hidden>
-          <span class="empty-mark" aria-hidden="true">✳</span>
-          <h3>The first project is on its way.</h3>
-          <p>There’s space here for the things I build next. Check back soon.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section education-section section-anchor" id="education" aria-labelledby="education-title">
-      <div class="page-width">
-        <div class="section-heading reveal">
-          <p class="section-kicker">The foundation <span>04</span></p>
-          <h2 id="education-title">Where I’m<br><span>learning.</span></h2>
-        </div>
-        <div class="education-layout">
-          <div class="timeline" id="education-timeline"></div>
-          <aside class="education-aside reveal">
-            <span class="aside-number" aria-hidden="true">01</span>
-            <p class="aside-label">The long view</p>
-            <h3>Learning is a practice, not a finish line.</h3>
-            <p>I’m building a strong foundation in computer science and exploring where I can make the most useful contribution.</p>
-            <span class="aside-rule" aria-hidden="true"></span>
-            <p class="aside-small">Academic details are editable in <code>educationData</code> in <code>script.js</code>.</p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section journey-section section-anchor" id="journey" aria-labelledby="journey-title">
-      <div class="page-width">
-        <div class="journey-panel reveal">
-          <div class="journey-heading">
-            <p class="section-kicker">One step at a time <span>05</span></p>
-            <h2 id="journey-title">My learning<br><span>journey.</span></h2>
-            <p>There’s a lot left to discover. Here’s the direction I’m heading in.</p>
-          </div>
-          <div class="journey-list" id="journey-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact-section section-anchor" id="contact" aria-labelledby="contact-title">
-      <div class="page-width">
-        <div class="contact-heading reveal">
-          <p class="section-kicker">Have a thought to share? <span>06</span></p>
-          <h2 id="contact-title">Let’s start a<br><span>conversation.</span></h2>
-          <p>I’d be glad to connect, learn from others, or hear about interesting ideas.</p>
-        </div>
-        <div class="contact-layout">
-          <div class="contact-details reveal">
-            <a class="contact-card" href="mailto:dhungana.puskar01@gmail.com">
-              <span class="contact-icon" aria-hidden="true">@</span><span><small>Email me</small><strong>dhungana.puskar01@gmail.com</strong></span><span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="contact-card" href="https://github.com/Spooky00769" target="_blank" rel="noopener noreferrer">
-              <span class="contact-icon contact-icon--github" aria-hidden="true">GH</span><span><small>Find me on</small><strong>GitHub</strong></span><span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="contact-card" href="https://www.linkedin.com/in/puskar-dhungana-665a6b255/" target="_blank" rel="noopener noreferrer">
-              <span class="contact-icon contact-icon--linkedin" aria-hidden="true">in</span><span><small>Connect on</small><strong>LinkedIn</strong></span><span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="resume-card">
-              <div><span class="resume-label">Resume</span><p id="resume-status">Add your PDF at <code>assets/resume.pdf</code>, then enable it in <code>script.js</code>.</p></div>
-              <button class="button button--outline button--small" type="button" id="resume-button">Resume <span aria-hidden="true">↓</span></button>
+            <div class="project-info">
+              <p class="eyeline mono"><span class="number"></span> Creative coding <span class="status">Live</span></p>
+              <h3>Personal portfolio</h3>
+              <p class="description">How do you make a name respond to touch? I built a type engine that turns letterforms into thousands of points, each with a place to return to.</p>
+              <ul class="stack" aria-label="Technologies">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas 2D</li>
+              </ul>
+              <details>
+                <summary class="link">View case study <svg class="icon" aria-hidden="true"><use href="#out"/></svg></summary>
+                <div class="story">
+                  <h4>From letters to points</h4>
+                  <p>The browser paints the text on a hidden canvas. I sample the opacity on a regular grid and use it to size each dot. Smaller dots along the edges keep curved letters smooth.</p>
+                  <h4>Architecture</h4>
+                  <p>One module measures the type and samples the grid. A second stores each point’s home, displacement and velocity in typed arrays. The hero, this specimen and Type Lab use the same renderer.</p>
+                  <h4>Keeping the name legible</h4>
+                  <p>A fast swipe can jump across a whole letter between frames. The engine checks the path between pointer positions and limits the push. A damped spring brings the dots home without a bounce.</p>
+                  <h4>What I learned</h4>
+                  <p>The most useful optimization was knowing when to stop drawing. Once the letters settle, the canvas keeps the last frame until input, a resize or a change of theme.</p>
+                </div>
+              </details>
+              <div class="project-links">
+                <a href="https://github.com/Spooky00769/portfolio" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+                <button data-lab aria-haspopup="dialog" hidden>Try Type Lab <svg class="icon" aria-hidden="true"><use href="#tune"/></svg></button>
+              </div>
             </div>
-          </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <form class="contact-form reveal" id="contact-form" novalidate>
-            <div class="form-intro"><h3>Send a note</h3><p>Your email app will open with a draft. Nothing is sent automatically.</p></div>
-            <div class="form-row">
-              <div class="form-field"><label for="name">Your name <span aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required minlength="2" maxlength="80"></div>
-              <div class="form-field"><label for="email">Email address <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required maxlength="120"></div>
-            </div>
-            <div class="form-field"><label for="subject">Subject <span aria-hidden="true">*</span></label><input id="subject" name="subject" type="text" placeholder="What’s on your mind?" required minlength="2" maxlength="120"></div>
-            <div class="form-field"><label for="message">Message <span aria-hidden="true">*</span></label><textarea id="message" name="message" rows="5" placeholder="Write a few lines..." required minlength="10" maxlength="3000"></textarea></div>
-            <button class="button button--primary form-submit" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
+    <section id="about" class="section wrap about" aria-labelledby="about-title">
+      <div class="bio">
+        <h2 class="heading" id="about-title">About me<span class="period">.</span></h2>
+        <p class="lead">I’m Puskar, a Computer Science student in Nepal. I like taking a small question and turning it into something I can try.</p>
+        <p>With this site, the question was how a letter could move and still look like itself. Changing the space between dots taught me as much about the shape of a letter as it did about drawing on a screen.</p>
+        <p>I’m learning Python and exploring how data is organized. I’m also curious about how AI systems learn and how software can be made more secure.</p>
+      </div>
+      <figure class="portrait">
+        <img src="images/puskar-560.webp" srcset="images/puskar-560.webp 560w, images/puskar-1080.webp 1080w" sizes="(max-width: 720px) 90vw, (max-width: 1500px) 34vw, 510px" width="1080" height="822" loading="lazy" decoding="async" alt="Puskar Dhungana in sunglasses against a hillside">
+        <figcaption class="mono">Puskar Dhungana <span>Nepal</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="section learning" id="learning" aria-labelledby="learning-title">
+      <div class="wrap">
+        <h2 class="heading" id="learning-title">Learning<span class="period">.</span></h2>
+        <dl class="index">
+          <div><dt>In use</dt><dd>HTML, CSS, JavaScript, Canvas 2D</dd></div>
+          <div><dt>Studying</dt><dd>Python, database fundamentals</dd></div>
+          <div><dt>Curious about</dt><dd>Cybersecurity, artificial intelligence</dd></div>
+          <div><dt>Education</dt>
+            <dd>B.Sc. Computer Science and Information Technology
+              <span>Birendra Memorial College, Dharan</span>
+              <span>Tribhuvan University, Nepal · Currently studying</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
+      <p class="mono eyeline">Contact</p>
+      <div class="signoff field">
+        <canvas id="goodbye" aria-hidden="true"></canvas>
+        <h2 id="contact-title">Say hello</h2>
+      </div>
+      <div class="contact-row">
+        <div class="email">
+          <a class="link" href="mailto:dhungana.puskar01@gmail.com">dhungana.puskar01@gmail.com</a>
+          <button class="icon-button copy" aria-label="Copy email address" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M15 5V3H3v13h2"/></svg>
+          </button>
+          <span role="status" class="feedback"></span>
+        </div>
+        <div class="socials">
+          <a href="https://github.com/Spooky00769" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="https://www.linkedin.com/in/puskar-dhungana-665a6b255/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
     </section>
   </main>
-
-  <button class="floating-top" id="back-to-top" type="button" aria-label="Back to top" hidden>
-    <span aria-hidden="true">↑</span>
-  </button>
-
-  <footer class="site-footer">
-    <div class="page-width footer-inner">
-      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">PD</span><span class="brand-name">puskar<span class="brand-dot">.</span></span></a>
-      <p>Learning, building, and figuring it out.<br><span>© <span id="current-year"></span> Puskar Dhungana</span></p>
-      <a class="back-to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
+  <footer class="wrap">
+    <span>© <span id="year"></span> Puskar Dhungana</span>
+    <a href="#home">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
+
+  <dialog id="case" aria-labelledby="case-title">
+    <div class="dialog-bar">
+      <span class="mono">Case study</span>
+      <button aria-label="Close case study" class="icon-button close" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="case-content"></div>
+  </dialog>
+
+  <dialog id="lab" aria-labelledby="lab-title">
+    <div class="dialog-bar">
+      <h2 id="lab-title"><svg class="icon" aria-hidden="true"><use href="#tune"/></svg>Type Lab</h2>
+      <button aria-label="Close Type Lab" class="icon-button close" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="experiment">
+      <div class="lab-stage">
+        <div class="field">
+          <canvas id="specimen" aria-hidden="true"></canvas>
+          <span id="sample-fallback"></span>
+        </div>
+        <p class="mono tip">Move across the letters to push the points</p>
+      </div>
+      <form id="controls">
+        <label for="words">Your text <span class="mono" id="limit">15 / 24</span></label>
+        <input type="text" name="words" id="words" value="Puskar Dhungana" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="limit">
+        <fieldset>
+          <legend>Style</legend>
+          <div class="styles">
+            <label><input type="radio" name="style" value="dots" checked>Dots</label>
+            <label><input type="radio" name="style" value="pixels">Pixels</label>
+            <label><input type="radio" name="style" value="outline">Outline</label>
+          </div>
+        </fieldset>
+        <div id="sliders"></div>
+        <div class="lab-actions">
+          <button type="reset" class="reset">Reset</button>
+          <button type="button" class="primary close">Done <svg class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </dialog>
 </body>
 </html>
