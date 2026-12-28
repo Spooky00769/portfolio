@@ -40,9 +40,23 @@ function navigation() {
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   };
+  // Keep tab order consistent with the visible header on both layouts.
+  const utilities = nav.querySelector('.utilities');
+  const theme = utilities.querySelector('.theme');
+  function arrange() {
+    toggle(false);
+    if (mobile.matches) {
+      nav.insertBefore(utilities, menu);
+      utilities.append(theme);
+    } else {
+      nav.append(utilities);
+      utilities.prepend(theme);
+    }
+  }
+  arrange();
   menu.hidden = false;
   menu.addEventListener('click', () => toggle(!expanded()));
-  mobile.addEventListener('change', () => toggle(false));
+  mobile.addEventListener('change', arrange);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && expanded()) {
       toggle(false);
@@ -50,10 +64,10 @@ function navigation() {
     }
   });
   document.addEventListener('click', event => {
-    if (expanded() && (!menu.contains(event.target) || event.target.closest('a'))) toggle(false);
+    if (expanded() && !menu.contains(event.target)) toggle(false);
   });
   document.addEventListener('focusin', event => {
-    if (expanded() && !nav.contains(event.target)) toggle(false);
+    if (expanded() && !panel.contains(event.target) && !menu.contains(event.target)) toggle(false);
   });
 
   let pending = false;
@@ -116,7 +130,13 @@ function revealSections() {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) {
-        entry.target.classList.add('arrive');
+        const section = entry.target;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !section.matches(':focus-within')) {
+          section.classList.add('arrive');
+          const finish = () => section.classList.remove('arrive');
+          section.addEventListener('animationend', finish, { once: true });
+          section.addEventListener('animationcancel', finish, { once: true });
+        }
         observer.unobserve(entry.target);
       }
     }
@@ -179,7 +199,7 @@ async function start() {
     document.querySelector('.hint').hidden = false;
     attach(byId('goodbye'), ['SAY HELLO']);
   }
-  if (typeof HTMLDialogElement === 'undefined') return;
+  if (typeof byId('case').showModal !== 'function') return;
   const launchLab = capable ? setupLab({ show, attach, detach }) : null;
   setupProjects({ show, attach: capable ? attach : null, detach, launchLab });
 }

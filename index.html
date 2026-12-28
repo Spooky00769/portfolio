@@ -37,7 +37,7 @@
     document.querySelector('[name="theme-color"]').content = theme === 'dark' ? '#141413' : '#f8f7f2';
   </script>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="images/favicon_io/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="images/mark-180.png">
   <link rel="manifest" href="images/favicon_io/site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -124,7 +124,7 @@
               <span class="cover-note mono" hidden>Interactive specimen</span>
             </div>
             <div class="project-info">
-              <p class="eyeline mono"><span class="number"></span> Creative coding <span class="status">Live</span></p>
+              <p class="eyeline mono"><span class="number"></span> Creative coding <span class="status">This site</span></p>
               <h3>Personal portfolio</h3>
               <p class="description">How do you make a name respond to touch? I built a type engine that turns letterforms into thousands of points, each with a place to return to.</p>
               <ul class="stack" aria-label="Technologies">
@@ -223,12 +223,15 @@
       <button aria-label="Close Type Lab" class="icon-button close" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
     </div>
     <div class="experiment">
-      <div class="lab-stage">
+      <div class="lab-stage" role="group" aria-label="Interactive text preview">
         <div class="field">
           <canvas id="specimen" aria-hidden="true"></canvas>
           <span id="sample-fallback"></span>
         </div>
-        <p class="mono tip">Move across the letters to push the points</p>
+        <button type="button" class="pulse" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h5l4-8 4 16 4-8h5"/></svg>
+          Pulse type
+        </button>
       </div>
       <form id="controls">
         <label for="words">Your text <span class="mono" id="limit">15 / 24</span></label>
@@ -242,6 +245,7 @@
           </div>
         </fieldset>
         <div id="sliders"></div>
+        <p class="motion-note" hidden>Reduce Motion is on. Pointer effects are paused.</p>
         <div class="lab-actions">
           <button type="reset" class="reset">Reset</button>
           <button type="button" class="primary close">Done <svg class="icon" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>

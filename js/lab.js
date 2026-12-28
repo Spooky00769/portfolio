@@ -1,10 +1,10 @@
 import { defaults } from './sample.js';
 
 // Prefer a word boundary near the middle. A long unbroken string gets a hard
-// wrap instead, keeping at most two lines and no more than 14 glyphs per line.
+// wrap instead, keeping at most two lines and no more than 16 characters per line.
 function splitText(text) {
   const chars = Array.from(text.trim().replace(/\s+/g, ' ').toUpperCase());
-  if (chars.length <= 8) return [chars.join('')];
+  if (chars.length <= 8 || (!chars.includes(' ') && chars.length <= 13)) return [chars.join('')];
   const middle = Math.ceil(chars.length / 2);
   let cut = middle;
   for (let step = 0; step <= Math.min(4, Math.floor(middle / 2)); step++) {
@@ -22,6 +22,8 @@ export function setupLab({ show, attach, detach }) {
   const canvas = document.getElementById('specimen');
   const fallback = document.getElementById('sample-fallback');
   const sliders = document.getElementById('sliders');
+  const pulse = dialog.querySelector('.pulse');
+  const motionNote = controls.querySelector('.motion-note');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const params = [
     ['density', 'Density', 65, 140, '%'],
@@ -45,27 +47,33 @@ export function setupLab({ show, attach, detach }) {
   }
 
   function render() {
-    const options = { style: controls.elements.style.value };
+    const options = { style: controls.elements.style.value, fixedRadius: true };
+    pulse.hidden = reduced.matches;
+    motionNote.hidden = !reduced.matches;
     for (const [key, , , , unit] of params) {
       const input = controls.elements[key];
       options[key] = input.valueAsNumber;
       const value = input.value + unit;
       input.previousElementSibling.lastElementChild.textContent = value;
       input.setAttribute('aria-valuetext', value);
+      input.style.setProperty('--progress', (input.valueAsNumber - input.min) / (input.max - input.min) * 100 + '%');
       input.disabled = reduced.matches && ['radius', 'strength'].includes(key);
     }
     counter.textContent = words.value.length + ' / ' + words.maxLength;
-    const text = words.value.trim() || words.defaultValue;
+    const text = words.value.replace(/[\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g, '').trim() || words.defaultValue;
     options.signature = text.toLowerCase() === words.defaultValue.toLowerCase();
     fallback.textContent = text;
     if (field) field.update(options, text !== lastText ? splitText(text) : undefined);
     else field = attach(canvas, splitText(text), options);
     lastText = text;
   }
+  pulse.addEventListener('click', () => field?.pulse());
   controls.addEventListener('input', render);
   controls.addEventListener('submit', event => event.preventDefault());
   controls.addEventListener('reset', () => {
-    if (field) queueMicrotask(render);
+    // A keyboard-initiated native reset can flush microtasks before inputs
+    // regain their default values. Read them on the next frame instead.
+    if (field) requestAnimationFrame(() => { if (field) render(); });
   });
   reduced.addEventListener('change', () => { if (field) render(); });
   function launch(trigger) {

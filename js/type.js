@@ -34,6 +34,7 @@ export class TypeField {
   }
 
   destroy() {
+    this.visible = false;
     this.abort.abort();
     this.resize.disconnect();
     this.observer.disconnect();
@@ -52,6 +53,7 @@ export class TypeField {
 
   settle() {
     this.motion?.fill(0);
+    this.full = true;
     this.enter = false;
     this.previous = this.lastPoint = this.sweep = null;
     this.request();
@@ -68,7 +70,7 @@ export class TypeField {
   }
 
   invalidate() {
-    this.dirty = true;
+    this.dirty = this.full = true;
     this.request();
   }
 
@@ -95,7 +97,7 @@ export class TypeField {
     }
     if (this.resample) {
       const { homes, pitch } = sampleType(this.lines, width, height, this.options);
-      if (!homes.length) throw new Error('Empty type mask');
+      if (!homes.length && this.options.signature) throw new Error('Empty type mask');
       this.homes = homes;
       this.pitch = pitch;
       // dx, dy, vx and vy at the same indices as each point in homes.
@@ -123,17 +125,26 @@ export class TypeField {
     this.request();
   }
 
+  // Keyboard alternative to a horizontal swipe across the first line.
+  pulse() {
+    if (reduced.matches || !this.homes) return;
+    const y = this.height * (this.lines.length > 1 ? 0.3 : 0.5);
+    this.sweep = { x: 0, y, t: 0, endX: this.width, endY: y, endTime: 200 };
+    this.request();
+  }
+
   repel() {
     const { x, y, t, endX, endY, endTime } = this.sweep;
     this.sweep = null;
     const { homes, motion, options } = this;
-    const radius = options.radius * clamp(this.width / 920, 0.55, 1.3);
+    const radius = options.radius * (options.fixedRadius ? 1 : clamp(this.width / 920, 0.55, 1.3));
     const reach = radius * radius;
     const sx = endX - x;
     const sy = endY - y;
     const length2 = sx * sx + sy * sy;
     const speed = Math.min(1, Math.sqrt(length2) / Math.max(8, endTime - t));
     const strength = options.strength / 100 * (0.85 + speed * 0.42);
+    const push = Math.min(radius, this.width * 0.2);
     for (let i = 0; i < homes.length; i += 4) {
       let dx = homes[i] - x;
       let dy = homes[i + 1] - y;
@@ -144,7 +155,7 @@ export class TypeField {
       if (distance2 >= reach) continue;
       const distance = Math.sqrt(distance2) || 0.01;
       const falloff = 1 - distance / radius;
-      const impulse = radius * strength * falloff * falloff * (18 + i % 7);
+      const impulse = push * strength * falloff * falloff * (18 + i % 7);
       const vx = impulse * dx / distance;
       const vy = impulse * dy / distance;
       // Refresh a bounded impulse instead of accumulating energy at high input rates.
@@ -166,6 +177,8 @@ export class TypeField {
         return;
       }
     }
+    let localized = !this.enter && !this.full && (this.previous || this.sweep);
+    this.full = false;
     if (this.sweep) this.repel();
     if (reduced.matches) this.enter = false;
     if (this.enter && !this.start) this.start = time;
@@ -179,33 +192,57 @@ export class TypeField {
     const { homes, motion, pitch, width, height, pen, options } = this;
     const square = options.style === 'pixels';
     const size = pitch * options.size / 100;
+    // Only redraw the rectangle swept out by displaced dots. Include both
+    // previous and next positions so the last settling frame erases all trails.
     let moving = false;
+    let left = width, top = height, right = 0, bottom = 0;
+    if (this.previous || localized || this.lastPoint) {
+      for (let i = 0; i < homes.length; i += 4) {
+        if (!(motion[i] || motion[i + 1] || motion[i + 2] || motion[i + 3])) continue;
+        const oldX = motion[i], oldY = motion[i + 1];
+        for (let j = i; j < i + 2; j++) {
+          const k = (motion[j + 2] + w * motion[j]) * dt;
+          motion[j] = (motion[j] + k) * decay;
+          motion[j + 2] = (motion[j + 2] - w * k) * decay;
+          if (Math.abs(motion[j]) < 0.04 && Math.abs(motion[j + 2]) < 0.5) {
+            motion[j] = motion[j + 2] = 0;
+          } else moving = true;
+        }
+        left = Math.min(left, homes[i] + Math.min(oldX, motion[i]));
+        right = Math.max(right, homes[i] + Math.max(oldX, motion[i]));
+        top = Math.min(top, homes[i + 1] + Math.min(oldY, motion[i + 1]));
+        bottom = Math.max(bottom, homes[i + 1] + Math.max(oldY, motion[i + 1]));
+      }
+    }
+    // Repaint the final rest pose in one pass for identical edge antialiasing.
+    if (!moving && this.previous) localized = false;
+    if (localized) {
+      if (left > right) { this.previous = 0; return; }
+      const dpr = this.dpr;
+      left = Math.floor((left - size) * dpr) / dpr;
+      top = Math.floor((top - size) * dpr) / dpr;
+      right = Math.ceil((right + size) * dpr) / dpr;
+      bottom = Math.ceil((bottom + size) * dpr) / dpr;
+      pen.save();
+      pen.beginPath();
+      pen.rect(left, top, right - left, bottom - top);
+      pen.clip();
+    }
     pen.clearRect(0, 0, width, height);
     for (let color = 0; color < 2; color++) {
       pen.beginPath();
       pen.fillStyle = color ? this.accent : this.ink;
       for (let i = 0; i < homes.length; i += 4) {
         if (homes[i + 3] !== color) continue;
-        let x = homes[i];
-        let y = homes[i + 1];
+        const x = homes[i] + motion[i];
+        let y = homes[i + 1] + motion[i + 1];
+        if (localized && (x < left - size || x > right + size || y < top - size || y > bottom + size)) continue;
         let radius = homes[i + 2] * size;
-        if (motion[i] || motion[i + 1] || motion[i + 2] || motion[i + 3]) {
-          for (let j = i; j < i + 2; j++) {
-            const k = (motion[j + 2] + w * motion[j]) * dt;
-            motion[j] = (motion[j] + k) * decay;
-            motion[j + 2] = (motion[j + 2] - w * k) * decay;
-            if (Math.abs(motion[j]) < 0.04 && Math.abs(motion[j + 2]) < 0.5) {
-              motion[j] = motion[j + 2] = 0;
-            } else moving = true;
-          }
-          x += motion[i];
-          y += motion[i + 1];
-        }
         if (this.enter) {
           const phase = clamp((age - x / width * 400) / 530, 0, 1);
           const remaining = (1 - phase) ** 3;
-          y += remaining * pitch * (Math.sin(x * 0.018 + y * 0.012) * 2.3 + (i % 11 - 5) * 0.47);
-          radius *= 1 - remaining * 0.32;
+          y += remaining * pitch * (Math.sin(x * 0.018 + y * 0.012) * 1.9 + (i % 11 - 5) * 0.29);
+          radius *= 1 - remaining * 0.22;
         }
         if (square) pen.rect(x - radius, y - radius, radius * 2, radius * 2);
         else {
@@ -215,6 +252,7 @@ export class TypeField {
       }
       pen.fill();
     }
+    if (localized) pen.restore();
     this.canvas.classList.add('rendered');
     this.previous = moving || this.enter ? time : 0;
     if (this.previous) this.request();
