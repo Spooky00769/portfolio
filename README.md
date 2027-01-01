@@ -16,7 +16,7 @@ Visit [the local portfolio](http://127.0.0.1:8000/). In the parent workspace, en
 
 | File | Responsibility |
 | --- | --- |
-| `index.html` | Semantic content, project records, fallback text, native dialogs, early theme selection, social metadata and Person schema |
+| `index.html` | Semantic content, project records, fallback text, native dialogs, social metadata and Person schema |
 | `style.css` | Theme and spacing tokens, local font definitions, responsive layout, focus and animation rules |
 | `script.js` | System and saved preferences, menu and anchors, Nepal time, clipboard feedback, dialog management and drawing surface lifecycle |
 | `js/sample.js` | Font measurement, text rasterization, grid sampling, outline detection and the signature wave |
@@ -46,7 +46,7 @@ Each `article.project` inside `.projects` is a complete record. Duplicate the ar
 
 ## How the lettering works
 
-The web font loads before sampling. A small, detached canvas draws each line at three samples per grid cell. Ink coverage determines each point's radius. For the name, the sampler positions glyphs by their measured ink bounds so adjacent diagonals stay separate. For custom text it shapes whole lines. A seeded family of sine curves fans out from the R and stays stable across theme changes.
+The web font loads before sampling. A small, detached canvas draws each line at three samples per grid cell. Ink coverage determines each point's radius. For the name, the sampler positions glyphs by their measured ink bounds so adjacent diagonals stay separate. For custom text it shapes whole lines. A seeded family of sine curves fans out from the R.
 
 Canvas 2D supports a regular grid, native font shaping and bounded redraws without a GPU shader setup or a DOM element for each dot. Sampling reads the detached bitmap only on geometry changes. The site displays a real H1 before the first successful frame and keeps it available to screen readers.
 
@@ -57,14 +57,14 @@ The engine stores home coordinates, size and color in one typed array and displa
 - Adjust `defaults` in `js/sample.js` to change initial density, relative size, radius and force. Keep the ranges in `js/lab.js` consistent.
 - The three style keys are `dots`, `pixels` and `outline`. The outline sampler keeps points near transparent neighbors. A denser grid improves thin edges at a higher drawing cost.
 - Edit the phase and amplitude in `plume()` to change the wave. Adjust the spring frequency in `TypeField.draw()` for faster or slower recovery.
-- Set palettes, font stacks, layout widths and timing in the first block of `style.css`. If the paper color changes, update the early theme color in `index.html` as well.
-- The lab limits input to 24 UTF-16 units and balances it across one or two lines. Custom text stays in the current dialog. Only the theme preference persists locally.
+- Set the palette, font stacks, layout widths and timing in the first block of `style.css`. If the paper color changes, update the early theme color in `index.html` as well.
+- The lab limits input to 24 UTF-16 units and balances it across one or two lines. Custom text stays in the current dialog.
 
 ## Accessibility and verification
 
 Use Tab to reach the skip link, navigate the header and operate the experiment. Arrow keys change styles and slider values. **Pulse type** sends a horizontal impulse through the sample. Escape closes a menu or dialog and restores focus. With reduced motion, the text stays still and motion-only controls are disabled or hidden. The text, density, size and style controls still work. A vertical touch gesture on the artwork scrolls the document normally.
 
-Before publishing, test light and dark mode, text zoom, small phones, landscape and desktop. Verify the heading and native case study with JavaScript off. Check that resetting the lab, resizing the viewport and returning to a backgrounded tab preserve a readable composition. Test clipboard denial as well as success. Use browser performance tooling on the target host to check loading, layout stability and interaction cost.
+Before publishing, test text zoom, small phones, landscape and desktop. Verify the heading and native case study with JavaScript off. Check that resetting the lab, resizing the viewport and returning to a backgrounded tab preserve a readable composition. Test clipboard denial as well as success. Use browser performance tooling on the target host to check loading, layout stability and interaction cost.
 
 ## Static hosting
 

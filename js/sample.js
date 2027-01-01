@@ -8,7 +8,7 @@ const font = '900 180px Archivo, Arial, sans-serif';
 const scale = 3;
 const tau = 2 * Math.PI;
 
-// Repeatable variation keeps the ink in place when switching themes or styles.
+// Repeatable variation keeps the ink in place when switching styles.
 function randomStream() {
   let seed = 1471;
   return () => ((seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296);

@@ -4,29 +4,6 @@ import { setupProjects } from './js/projects.js';
 
 const root = document.documentElement;
 const byId = id => document.getElementById(id);
-const fields = new Set();
-
-function themeControl() {
-  const control = document.querySelector('.theme');
-  const system = matchMedia('(prefers-color-scheme: dark)');
-  let manual = false;
-  try { manual = ['dark', 'light'].includes(localStorage.getItem('puskar-theme')); } catch {}
-  function apply(dark) {
-    root.dataset.theme = dark ? 'dark' : 'light';
-    control.setAttribute('aria-pressed', String(dark));
-    control.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-    document.querySelector('[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim();
-    fields.forEach(field => field.invalidate());
-  }
-  control.hidden = false;
-  apply(root.dataset.theme === 'dark');
-  control.addEventListener('click', () => {
-    manual = true;
-    apply(root.dataset.theme !== 'dark');
-    try { localStorage.setItem('puskar-theme', root.dataset.theme); } catch {}
-  });
-  system.addEventListener('change', event => { if (!manual) apply(event.matches); });
-}
 
 function navigation() {
   const menu = document.querySelector('.menu');
@@ -42,15 +19,12 @@ function navigation() {
   };
   // Keep tab order consistent with the visible header on both layouts.
   const utilities = nav.querySelector('.utilities');
-  const theme = utilities.querySelector('.theme');
   function arrange() {
     toggle(false);
     if (mobile.matches) {
       nav.insertBefore(utilities, menu);
-      utilities.append(theme);
     } else {
       nav.append(utilities);
-      utilities.prepend(theme);
     }
   }
   arrange();
@@ -159,18 +133,14 @@ function show(dialog, trigger, cleanup) {
 }
 
 function attach(canvas, lines, config) {
-  const field = new TypeField(canvas, lines, config);
-  fields.add(field);
-  return field;
+  return new TypeField(canvas, lines, config);
 }
 function detach(field) {
   if (!field) return;
-  fields.delete(field);
   field.destroy();
 }
 
 async function start() {
-  themeControl();
   navigation();
   contact();
   revealSections();

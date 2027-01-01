@@ -17,17 +17,17 @@
 }
 
 :root {
-  color-scheme: light;
-  --paper: #f8f7f2;
-  --panel: #efeee8;
-  --ink: #191918;
-  --type: #111110;
-  --sub: #575752;
-  --line: #cecec6;
-  --faint: #999993;
-  --fire: #f34a18;
-  --active: #b03208;
-  --focus: #b33104;
+  color-scheme: dark;
+  --paper: #141413;
+  --panel: #1d1d1b;
+  --ink: #f7f5ec;
+  --type: #f9f6ed;
+  --sub: #bdbcba;
+  --line: #3f403e;
+  --faint: #898a85;
+  --fire: #ff6839;
+  --active: #ff845e;
+  --focus: #ff9472;
   --display: Archivo, "Arial Black", Arial, sans-serif;
   --body: Instrument, Arial, sans-serif;
   --mono: Plex, Consolas, monospace;
@@ -40,30 +40,6 @@
   --quick: 180ms;
   --change: 300ms;
   --reveal: 540ms;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #141413;
-  --panel: #1d1d1b;
-  --ink: #f7f5ec;
-  --type: #f9f6ed;
-  --sub: #bdbcba;
-  --line: #3f403e;
-  --faint: #898a85;
-  --fire: #ff6839;
-  --active: #ff845e;
-  --focus: #ff9472;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --paper: #141413;
-    --panel: #1d1d1b;
-    --ink: #f7f5ec;
-    --sub: #bdbcba;
-    --line: #3f403e;
-    --fire: #ff6839;
-    --focus: #ff9472;
-  }
 }
 * { box-sizing: border-box; }
 [hidden], .symbols, dialog:not([open]) { display: none !important; }
@@ -167,8 +143,6 @@ button, .link, .primary, summary, .socials a, footer a, .project-links a {
 #sections a::after { transform: scaleX(0); bottom: 7px; height: 2px; background: var(--fire); }
 #sections a:is([aria-current],:focus-visible,:hover)::after { transform: scaleX(1); }
 .utilities { justify-self: end; gap: clamp(6px, 1.3vw, 24px); }
-.theme .icon { transition: transform var(--change) var(--ease); }
-.theme[aria-pressed=true] .icon { transform: rotate(180deg); }
 .lab-launch {
   gap: 9px;
   min-height: 42px;
@@ -258,7 +232,6 @@ h1 { padding-inline: .8%; }
 .touch { display: none; }
 .place { margin-left: auto; }
 #clock { min-width: 11.5ch; text-align: right; }
-html:not([data-theme]) #clock:empty { display: none; }
 #clock:not(:empty)::before { content: "/"; margin-right: .65em; color: var(--faint); }
 @media (pointer: coarse) {
   .mouse { display: none; }
@@ -504,7 +477,6 @@ input[type=range] { cursor: pointer; width: 100%; margin: 0; display: block; hei
   .bar { gap: 4px; }
   .utilities { margin-left: auto; }
   .lab-launch { min-height: 40px; font-size: .9375rem; gap: 7px; }
-  .theme .icon { width: 21px; }
   .menu {
     order: 1;
     display: flex;

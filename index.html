@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141413">
   <title>Puskar Dhungana — Computer Science Student &amp; Aspiring Developer</title>
   <meta name="description" content="Puskar Dhungana is a B.Sc. CSIT student in Nepal exploring software development, Python, cybersecurity and AI. Experiment with interactive type and see how it works.">
   <meta property="og:type" content="website">
@@ -27,14 +27,6 @@
       "description": "Computer Science student and aspiring developer in Nepal",
       "sameAs": ["https://github.com/Spooky00769", "https://www.linkedin.com/in/puskar-dhungana-665a6b255/"]
     }
-  </script>
-  <script>
-    let saved;
-    try { saved = localStorage.getItem('puskar-theme'); } catch {}
-    const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = ['dark', 'light'].includes(saved) ? saved : systemDark ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('[name="theme-color"]').content = theme === 'dark' ? '#141413' : '#f8f7f2';
   </script>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/mark-180.png">
@@ -74,11 +66,6 @@
         <a href="#contact">Contact<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <div class="utilities">
-        <button class="theme icon-button" aria-label="Dark mode" aria-pressed="false" hidden>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
-          </svg>
-        </button>
         <button class="lab-launch" aria-haspopup="dialog" data-lab hidden>
           <svg class="icon" aria-hidden="true"><use href="#tune"/></svg>Type Lab
         </button>
@@ -125,7 +112,7 @@
             </div>
             <div class="project-info">
               <p class="eyeline mono"><span class="number"></span> Creative coding <span class="status">This site</span></p>
-              <h3>Personal portfolio</h3>
+              <h3>Letters that respond to touch</h3>
               <p class="description">How do you make a name respond to touch? I built a type engine that turns letterforms into thousands of points, each with a place to return to.</p>
               <ul class="stack" aria-label="Technologies">
                 <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas 2D</li>
@@ -140,7 +127,7 @@
                   <h4>Keeping the name legible</h4>
                   <p>A fast swipe can jump across a whole letter between frames. The engine checks the path between pointer positions and limits the push. A damped spring brings the dots home without a bounce.</p>
                   <h4>What I learned</h4>
-                  <p>The most useful optimization was knowing when to stop drawing. Once the letters settle, the canvas keeps the last frame until input, a resize or a change of theme.</p>
+                  <p>The most useful optimization was knowing when to stop drawing. Once the letters settle, the canvas keeps the last frame until the next interaction or resize.</p>
                 </div>
               </details>
               <div class="project-links">
